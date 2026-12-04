@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class PlayerHealth : MonoBehaviour
         currentLives = maxLives;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Vector2 enemyPosition)
     {
         if (isInvincible)
             return;
@@ -21,6 +22,10 @@ public class PlayerHealth : MonoBehaviour
         currentLives -= damage;
 
         Debug.Log("Player health:" + currentLives);
+
+        Vector2 knockbackDirection = ((Vector2)transform.position - enemyPosition).normalized;
+
+        StartCoroutine(KnockbackRoutine(knockbackDirection));
 
         if (currentLives <= 0)
         {
@@ -31,16 +36,22 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         Debug.Log("Player died");
-        Destroy(this);
+        Destroy(gameObject);
+    }
+
+    private IEnumerator KnockbackRoutine(Vector2 direction)
+    {
+        GetComponent<PlayerMovement>().ApplyKnockback(direction * 8f);
+
+        yield return new WaitForSeconds(0.2f);
+
+        GetComponent<PlayerMovement>().EndKnockback();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            TakeDamage(1);
-        }
+       
             
     }
 }

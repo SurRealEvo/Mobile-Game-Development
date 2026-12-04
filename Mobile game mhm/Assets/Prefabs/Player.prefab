@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 3224560073957802296}
   - component: {fileID: 3459620368093110138}
   - component: {fileID: 8355081451540932935}
+  - component: {fileID: -2628635634399279065}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -293,3 +294,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwipeInput
   swipeThreshold: 100
+--- !u!114 &-2628635634399279065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6566241154988851943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0ceef3454c59f5459ce41909174af1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth

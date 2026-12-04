@@ -16,7 +16,8 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
 
     private bool attackMovementOverride;
- 
+    private bool knockbackMovementOverride;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -31,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (attackMovementOverride)
+        if (attackMovementOverride || knockbackMovementOverride)
             return;
 
 
@@ -42,5 +43,15 @@ public class PlayerMovement : MonoBehaviour
     {
         attackMovementOverride = isActive;
         rb.linearVelocity = Vector2.zero;
+    }
+    public void ApplyKnockback(Vector2 velocity)
+    {
+        knockbackMovementOverride = true;
+        rb.linearVelocity = velocity;
+    }
+
+    public void EndKnockback()
+    {
+        knockbackMovementOverride = false;
     }
 }

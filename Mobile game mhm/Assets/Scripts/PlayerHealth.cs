@@ -6,7 +6,8 @@ public class PlayerHealth : MonoBehaviour
 {
     private int maxLives = 3;
     private int currentLives;
-    private bool isInvincible;
+    private bool isDashing;
+    private bool isTakingDamage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -16,7 +17,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage, Vector2 enemyPosition)
     {
-        if (isInvincible)
+        if (isDashing || isTakingDamage)
             return;
 
         currentLives -= damage;
@@ -26,6 +27,7 @@ public class PlayerHealth : MonoBehaviour
         Vector2 knockbackDirection = ((Vector2)transform.position - enemyPosition).normalized;
 
         StartCoroutine(KnockbackRoutine(knockbackDirection));
+        StartCoroutine(DamageInvincibilityRoutine());
 
         if (currentLives <= 0)
         {
@@ -42,21 +44,32 @@ public class PlayerHealth : MonoBehaviour
     private IEnumerator KnockbackRoutine(Vector2 direction)
     {
         GetComponent<PlayerMovement>().ApplyKnockback(direction * 8f);
+       
 
         yield return new WaitForSeconds(0.2f);
 
         GetComponent<PlayerMovement>().EndKnockback();
+       
     }
 
-    public void SetInvincible()
+    public void SetDashInvincible(bool value)
     {
-        isInvincible = true;
+        isDashing = value;
+    }
+    public void SetDamageInvincible(bool value)
+    {
+        isTakingDamage = value;
     }
 
-    public void DisableInvincible()
+    private IEnumerator DamageInvincibilityRoutine()
     {
-        isInvincible = false;
+        SetDamageInvincible(true);
+
+        yield return new WaitForSeconds(1.2f);
+
+        SetDamageInvincible(false);
     }
+
 
     // Update is called once per frame
     void Update()

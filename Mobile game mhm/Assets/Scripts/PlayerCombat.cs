@@ -68,7 +68,7 @@ public class PlayerCombat : MonoBehaviour
         attackHitbox.transform.position =
             transform.position + (Vector3)(dashDirection * 0.7f);
         attackHitbox.EnableHitbox();
-        playerHealth.SetInvincible();
+        playerHealth.SetDashInvincible(true);
 
         playerMovement.SetAttackMovementOverride(true);
     }
@@ -78,7 +78,7 @@ public class PlayerCombat : MonoBehaviour
         isAttacking = false;
         rb.linearVelocity = Vector2.zero;
         attackHitbox.DisableHitbox();
-        playerHealth.DisableInvincible();
+        playerHealth.SetDashInvincible(false);
 
         playerMovement.SetAttackMovementOverride(false);
 

@@ -48,6 +48,16 @@ public class PlayerHealth : MonoBehaviour
         GetComponent<PlayerMovement>().EndKnockback();
     }
 
+    public void SetInvincible()
+    {
+        isInvincible = true;
+    }
+
+    public void DisableInvincible()
+    {
+        isInvincible = false;
+    }
+
     // Update is called once per frame
     void Update()
     {

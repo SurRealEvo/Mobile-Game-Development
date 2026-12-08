@@ -44,6 +44,7 @@ public class EnemyAI : MonoBehaviour
 
             if (attackTimer <= 0f)
             {
+                Debug.Log("Enemy attack");
                 playerHealth.TakeDamage(damage, transform.position);
                 attackTimer = attackCooldown;
             }

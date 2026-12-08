@@ -6,20 +6,25 @@ public class PlayerHealth : MonoBehaviour
 {
     private int maxLives = 3;
     private int currentLives;
+    public int CurrentLives => currentLives;
     private bool isDashing;
     private bool isTakingDamage;
+    private SpriteRenderer spriteRenderer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         currentLives = maxLives;
+        spriteRenderer = GetComponent<SpriteRenderer>(); 
     }
 
     public void TakeDamage(int damage, Vector2 enemyPosition)
     {
+
         if (isDashing || isTakingDamage)
             return;
 
+        Debug.Log("TAKE DAMAGE CALLED");
         currentLives -= damage;
 
         Debug.Log("Player health:" + currentLives);
@@ -43,6 +48,7 @@ public class PlayerHealth : MonoBehaviour
 
     private IEnumerator KnockbackRoutine(Vector2 direction)
     {
+        Debug.Log("KNOCKBACK STARTED");
         GetComponent<PlayerMovement>().ApplyKnockback(direction * 8f);
        
 
@@ -64,6 +70,22 @@ public class PlayerHealth : MonoBehaviour
     private IEnumerator DamageInvincibilityRoutine()
     {
         SetDamageInvincible(true);
+
+        float elapsedTime = 0f;
+        float blinkInterval = 0.1f;
+
+        while (elapsedTime < 1.2f)
+        {
+            spriteRenderer.enabled = false;
+
+            yield return new WaitForSeconds(blinkInterval);
+
+            spriteRenderer.enabled = true;
+
+            yield return new WaitForSeconds(blinkInterval);
+
+            elapsedTime += blinkInterval * 2f;
+        }
 
         yield return new WaitForSeconds(1.2f);
 

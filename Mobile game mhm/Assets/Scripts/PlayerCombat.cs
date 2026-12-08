@@ -13,6 +13,8 @@ public class PlayerCombat : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerMovement playerMovement;
 
+    private PlayerHealth playerHealth;
+
 
     private bool isAttacking;
     private float dashTimer;
@@ -22,15 +24,13 @@ public class PlayerCombat : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerMovement = GetComponent<PlayerMovement>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     // Update is called once per frame
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !isAttacking)
-        {
-            StartDash(Vector2.right);
-        }
+       
     }
 
     private void FixedUpdate()
@@ -68,6 +68,7 @@ public class PlayerCombat : MonoBehaviour
         attackHitbox.transform.position =
             transform.position + (Vector3)(dashDirection * 0.7f);
         attackHitbox.EnableHitbox();
+        playerHealth.SetDashInvincible(true);
 
         playerMovement.SetAttackMovementOverride(true);
     }
@@ -77,6 +78,7 @@ public class PlayerCombat : MonoBehaviour
         isAttacking = false;
         rb.linearVelocity = Vector2.zero;
         attackHitbox.DisableHitbox();
+        playerHealth.SetDashInvincible(false);
 
         playerMovement.SetAttackMovementOverride(false);
 

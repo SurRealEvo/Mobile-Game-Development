@@ -10,6 +10,7 @@ public class PlayerHealth : MonoBehaviour
     private bool isDashing;
     private bool isTakingDamage;
     private SpriteRenderer spriteRenderer;
+    [SerializeField] private GameManager gameManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -43,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         Debug.Log("Player died");
-        Destroy(gameObject);
+        gameManager.EndGame();
     }
 
     private IEnumerator KnockbackRoutine(Vector2 direction)

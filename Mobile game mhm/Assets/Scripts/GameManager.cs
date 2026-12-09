@@ -124,4 +124,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        if (gameEnded)
+            return;
+
+        if (pauseStatus)
+        {
+            Time.timeScale = 0f;
+            Debug.Log("Game paused - application backgrounded");
+        }
+        else
+        {
+            Time.timeScale = 1f;
+            Debug.Log("Game resumed - application foregrounded");
+        }
+    }
+
 }

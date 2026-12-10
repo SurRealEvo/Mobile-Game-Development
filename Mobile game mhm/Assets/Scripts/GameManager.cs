@@ -15,10 +15,38 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ScoreManager scoreManager;
     [SerializeField] private CanvasGroup personalBestTextGroup;
     [SerializeField] private TMP_Text gameOverTitleText;
+    [SerializeField] private GameObject startPanel;
+    private bool gameStarted;
+
     private bool personalBestNotificationShown;
 
     private bool gameEnded;
+    private static bool restartImmediately;
 
+    private void Start()
+    {
+        if (restartImmediately)
+        {
+            restartImmediately = false;
+            gameStarted = true;
+            startPanel.SetActive(false);
+            Time.timeScale = 1f;
+
+        }
+        else
+        {
+            Time.timeScale = 0f;
+            startPanel.SetActive(true);
+        }
+        
+    }
+
+    public void StartGame()
+    {
+        gameStarted = true;
+        startPanel.SetActive(false);
+        Time.timeScale = 1f;
+    }
     public void EndGame()
     {
         if (gameEnded)
@@ -78,6 +106,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        restartImmediately = true; 
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -133,6 +162,10 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale = 0f;
             Debug.Log("Game paused - application backgrounded");
+        }
+        else if (gameStarted && !pauseStatus)
+        {
+            Time.timeScale = 1f;
         }
         else
         {

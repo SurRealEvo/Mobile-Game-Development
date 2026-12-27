@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
+
 public class PlayerMovement : MonoBehaviour
 {
 
@@ -17,17 +18,18 @@ public class PlayerMovement : MonoBehaviour
 
     private bool attackMovementOverride;
     private bool knockbackMovementOverride;
+    private Animator animator;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
     {
-        moveInput = Vector2.ClampMagnitude(
-            joystick.Direction, 1f
-            );
+        moveInput = Vector2.ClampMagnitude(joystick.Direction, 1f);
+        animator.SetFloat("Speed", moveInput.magnitude);
     }
 
     private void FixedUpdate()

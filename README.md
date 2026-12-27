@@ -99,6 +99,10 @@ Mobile-Game-Development/
 
 The original [Wipe Slash Game Design Document](Wipe%20Slash%20Game%20Design%20Document.docx) is included in the repository.
 
+## Milestone and Final Release
+For milestone 3 build #149 of the project was marked and this is the link to the build https://builds.rdsoftware.uk/i/5rCa9T-ZtwV7etGKI7zm6Q4N
+
+
 ## Assets and acknowledgements
 
 Replace the placeholder entries below with the appropriate author, source, and license for every external asset used in the project. Keep original project work credited here as well.

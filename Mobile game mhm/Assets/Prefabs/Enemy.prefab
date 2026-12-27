@@ -194,6 +194,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   moveSpeed: 3
-  attackRange: 2
+  attackRange: 1.5
   damage: 1
   attackCooldown: 1.5

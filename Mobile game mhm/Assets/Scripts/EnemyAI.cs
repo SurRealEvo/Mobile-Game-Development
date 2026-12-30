@@ -14,6 +14,8 @@ public class EnemyAI : MonoBehaviour
 
     private Transform playerTransform;
     private Rigidbody2D rb;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
@@ -21,6 +23,8 @@ public class EnemyAI : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
         playerTransform = player.transform;
         playerHealth = player.GetComponent<PlayerHealth>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
     void Start()
     {
@@ -52,8 +56,17 @@ public class EnemyAI : MonoBehaviour
         else
         {
             Vector2 direction = (playerTransform.position - transform.position).normalized;
+            if (direction.x > 0.1f)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else if (direction.x < -0.1f)
+            {
+                spriteRenderer.flipX = true;
+            }
 
             rb.linearVelocity = direction * moveSpeed;
+            animator.SetFloat("Speed", rb.linearVelocity.magnitude);
         }
 
         

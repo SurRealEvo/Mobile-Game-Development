@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 100
+  enemyAI: {fileID: 3387890112953603548}
 --- !u!114 &3387890112953603548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +199,8 @@ MonoBehaviour:
   attackRange: 1.5
   damage: 1
   attackCooldown: 1.5
+  attackWindup: 0.5
+  hurtDuration: 0.5
 --- !u!95 &8003000684092528566
 Animator:
   serializedVersion: 7

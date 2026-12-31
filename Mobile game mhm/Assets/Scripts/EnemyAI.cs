@@ -1,11 +1,12 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemyAI : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float attackRange = 0.8f;
     [SerializeField] private int damage = 10;
-    [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private float attackCooldown = 0.3f;
 
     private PlayerHealth playerHealth;
     private float attackTimer;
@@ -14,6 +15,15 @@ public class EnemyAI : MonoBehaviour
 
     private Transform playerTransform;
     private Rigidbody2D rb;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+    [SerializeField] private float attackWindup = 0.5f;
+    private bool isAttacking;
+    [SerializeField] private float hurtDuration = 0.5f;
+
+    private bool isHurt;
+    private Coroutine hurtCoroutine;
+    private Coroutine attackCoroutine;
 
     private void Awake()
     {
@@ -21,41 +31,120 @@ public class EnemyAI : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
         playerTransform = player.transform;
         playerHealth = player.GetComponent<PlayerHealth>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
+    
     void Update()
     {
         
     }
     private void FixedUpdate()
     {
-        float distance = Vector2.Distance(transform.position, playerTransform.position);
+        
+        if (isHurt)
+        {
+            rb.linearVelocity = Vector2.zero;
+            animator.SetFloat("Speed", 0f);
+            return;
+        }
+
+       
+        if (isAttacking)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        float distance = Vector2.Distance(
+            transform.position,
+            playerTransform.position
+        );
 
         if (distance <= attackRange)
         {
             rb.linearVelocity = Vector2.zero;
+            animator.SetFloat("Speed", 0f);
 
             attackTimer -= Time.fixedDeltaTime;
 
             if (attackTimer <= 0f)
             {
-                Debug.Log("Enemy attack");
-                playerHealth.TakeDamage(damage, transform.position);
-                attackTimer = attackCooldown;
+                attackCoroutine = StartCoroutine(AttackRoutine());
             }
         }
         else
         {
-            Vector2 direction = (playerTransform.position - transform.position).normalized;
+            Vector2 direction =
+                (playerTransform.position - transform.position).normalized;
+
+            if (direction.x > 0.1f)
+                spriteRenderer.flipX = false;
+            else if (direction.x < -0.1f)
+                spriteRenderer.flipX = true;
 
             rb.linearVelocity = direction * moveSpeed;
+            animator.SetFloat("Speed", rb.linearVelocity.magnitude);
+        }
+    }
+    public void TakeHit()
+    {
+        if (hurtCoroutine != null)
+        {
+            StopCoroutine(hurtCoroutine);
         }
 
-        
+        // Cancel an attack if the enemy gets hit
+        if (attackCoroutine != null)
+        {
+            StopCoroutine(attackCoroutine);
+            attackCoroutine = null;
+        }
+
+        isAttacking = false;
+        isHurt = true;
+
+        rb.linearVelocity = Vector2.zero;
+
+        animator.SetFloat("Speed", 0f);
+        animator.SetTrigger("Hurt");
+
+        hurtCoroutine = StartCoroutine(HurtRoutine());
+    }
+
+    private IEnumerator HurtRoutine()
+    {
+        yield return new WaitForSeconds(hurtDuration);
+
+        isHurt = false;
+        hurtCoroutine = null;
+    }
+    private IEnumerator AttackRoutine()
+    {
+        isAttacking = true;
+
+        rb.linearVelocity = Vector2.zero;
+
+        animator.SetTrigger("Attack");
+
+        attackTimer = attackCooldown;
+
+        yield return new WaitForSeconds(attackWindup);
+
+        if (!isHurt)
+        {
+            float distance = Vector2.Distance(
+                transform.position,
+                playerTransform.position
+            );
+
+            if (distance <= attackRange)
+            {
+                playerHealth.TakeDamage(damage, transform.position);
+            }
+        }
+
+        isAttacking = false;
+        attackCoroutine = null;
     }
 }

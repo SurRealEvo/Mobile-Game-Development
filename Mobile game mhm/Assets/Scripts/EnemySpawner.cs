@@ -24,7 +24,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (_timeUntilSpawn <= 0)
         {
-            Instantiate(_enemyPrefab, transform.position, Quaternion.identity);
+            Instantiate(_enemyPrefab, transform.position, Quaternion.identity);  
             SetTimeUntilSpawn();
         }
     }

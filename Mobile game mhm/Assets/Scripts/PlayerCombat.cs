@@ -19,12 +19,16 @@ public class PlayerCombat : MonoBehaviour
     private bool isAttacking;
     private float dashTimer;
     private Vector2 dashDirection;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         playerMovement = GetComponent<PlayerMovement>();
         playerHealth = GetComponent<PlayerHealth>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -63,8 +67,17 @@ public class PlayerCombat : MonoBehaviour
     private void StartDash(Vector2 direction)
     {
         isAttacking = true;
+        animator.SetTrigger("Attack");
         dashTimer = dashDuration;
         dashDirection = direction.normalized;
+        if (dashDirection.x > 0.1f)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if (dashDirection.x < -0.1f)
+        {
+            spriteRenderer.flipX = true;
+        }
         attackHitbox.transform.position =
             transform.position + (Vector3)(dashDirection * 0.7f);
         attackHitbox.EnableHitbox();

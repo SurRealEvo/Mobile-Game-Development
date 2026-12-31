@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -10,23 +11,33 @@ public class PlayerHealth : MonoBehaviour
     private bool isDashing;
     private bool isTakingDamage;
     private SpriteRenderer spriteRenderer;
+    private Animator animator;
+    private Boolean isDead;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private float deathAnimationDuration = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         currentLives = maxLives;
-        spriteRenderer = GetComponent<SpriteRenderer>(); 
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     public void TakeDamage(int damage, Vector2 enemyPosition)
     {
 
-        if (isDashing || isTakingDamage)
+        if (isDashing || isTakingDamage || isDead)
             return;
 
-        Debug.Log("TAKE DAMAGE CALLED");
+
         currentLives -= damage;
+        if (currentLives <= 0)
+        {
+            Die();
+            return;
+        }
+        animator.SetTrigger("Hurt");
 
         Debug.Log("Player health:" + currentLives);
 
@@ -35,15 +46,29 @@ public class PlayerHealth : MonoBehaviour
         StartCoroutine(KnockbackRoutine(knockbackDirection));
         StartCoroutine(DamageInvincibilityRoutine());
 
-        if (currentLives <= 0)
-        {
-            Die();
-        }
+        
     }
 
     private void Die()
     {
-        Debug.Log("Player died");
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        StopAllCoroutines();
+
+        spriteRenderer.enabled = true;
+
+        animator.SetBool("Dead", true);
+
+        StartCoroutine(DeathSequence());
+    }
+
+    private IEnumerator DeathSequence()
+    {
+        yield return new WaitForSecondsRealtime(deathAnimationDuration);
+
         gameManager.EndGame();
     }
 

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
+
 public class PlayerMovement : MonoBehaviour
 {
 
@@ -17,17 +18,29 @@ public class PlayerMovement : MonoBehaviour
 
     private bool attackMovementOverride;
     private bool knockbackMovementOverride;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
     {
-        moveInput = Vector2.ClampMagnitude(
-            joystick.Direction, 1f
-            );
+        moveInput = Vector2.ClampMagnitude(joystick.Direction, 1f);
+        animator.SetFloat("Speed", moveInput.magnitude);
+
+        if (moveInput.x > 0.1f)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if (moveInput.x < -0.1f)
+        {
+            spriteRenderer.flipX = true;
+        }
     }
 
     private void FixedUpdate()

@@ -20,7 +20,15 @@ public class PlayerCombat : MonoBehaviour
     private float dashTimer;
     private Vector2 dashDirection;
     private Animator animator;
+
     private SpriteRenderer spriteRenderer;
+    
+    [SerializeField] private float parryDuration = 0.25f;
+    [SerializeField] private float parryCooldown = 0.7f;
+    private float parryTimer;
+    private float parryCooldownTimer;
+
+    public bool isParrying => parryTimer > 0f;
 
     private void Awake()
     {
@@ -34,7 +42,11 @@ public class PlayerCombat : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-       
+        if (parryTimer > 0f)
+            parryTimer -= Time.deltaTime;
+
+        if (parryCooldownTimer > 0f)
+            parryCooldownTimer -= Time.deltaTime;
     }
 
     private void FixedUpdate()
@@ -62,6 +74,13 @@ public class PlayerCombat : MonoBehaviour
 
     public void TryParry()
     {
+        if (isAttacking || parryTimer > 0f)
+            return;
+        parryTimer = parryDuration;
+        parryCooldownTimer = parryCooldown;
+
+        animator.SetTrigger("Parry");
+
         Debug.Log("parrryyyyyyyy");
     }
     private void StartDash(Vector2 direction)

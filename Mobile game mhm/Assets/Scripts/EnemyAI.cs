@@ -14,6 +14,7 @@ public class EnemyAI : MonoBehaviour
     private GameObject player;
 
     private Transform playerTransform;
+    private PlayerCombat playerCombat;
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
@@ -25,6 +26,7 @@ public class EnemyAI : MonoBehaviour
     private Coroutine hurtCoroutine;
     private Coroutine attackCoroutine;
 
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -33,6 +35,7 @@ public class EnemyAI : MonoBehaviour
         playerHealth = player.GetComponent<PlayerHealth>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        playerCombat = player.GetComponent<PlayerCombat>();
     }
     
     void Update()
@@ -138,10 +141,20 @@ public class EnemyAI : MonoBehaviour
                 playerTransform.position
             );
 
-            if (distance <= attackRange)
+            if (distance <= attackRange )
             {
-                playerHealth.TakeDamage(damage, transform.position);
+                if (playerCombat.isParrying)
+                {
+                    Debug.Log("ENEMY PARRIED X");
+                    TakeHit();
+                }
+                else
+                {
+                    playerHealth.TakeDamage(damage, transform.position);
+                }
             }
+            
+            
         }
 
         isAttacking = false;
